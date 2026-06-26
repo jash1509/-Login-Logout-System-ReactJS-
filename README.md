@@ -1,181 +1,209 @@
-# ReactJS Assignment 13 — Login / Logout System
+# Login / Logout System — ReactJS
 
-A secure, high-performance **Login / Logout System** built with ReactJS where only authenticated users can access protected pages. The application utilizes a modern flat architecture, routing separation, Context API for state management, Axios for API communication, and strict environment configuration.
+> A secure, high-performance **Login / Logout System** built with **React 19 + Vite 8** where only authenticated users can access protected pages.
 
----
-
-## Project Overview
-
-This project implements a secure frontend client application that manages session states using React Context and React Router v6+. It communicates with the ReqRes authentication backend endpoint using an abstraction layer (services), stores JSON Web Tokens (JWT) in local storage, handles client-side form validation (email format verification and minimum password length constraints), and provides protected route wrappers that redirect unauthorized users back to the authentication screen.
-
----
-
-## Features
-
-- **User Authentication** — Secure login and logout with session persistence in `localStorage`.
-- **Protected Routes** — `/dashboard` and `/profile` are restricted; unauthorized access redirects to `/login`.
-- **App Routing Separation** — Application routing is isolated inside `src/routes/AppRoutes.jsx` to keep the root entrypoint clean.
-- **Context API** — Core authentication states (`user`, `token`, `isAuthenticated`, `loading`) are accessible application-wide via `AuthContext`.
-- **Environment API Integration** — Seamless URL configuration via `.env` utilizing `VITE_AUTH_API`.
-- **Rigorous Form Validation** — Checks for valid email formats and minimum 6-character passwords on the client before triggering API queries.
-- **Show / Hide Password** — Dynamic toggling of password input visibility.
-- **Enhanced Dashboard** — Renders user email, real-time login timestamp, and a dedicated local logout action.
-- **Profile View** — Displays details of the logged-in user (name, email, role) with fallback options.
-- **Dynamic Navbar** — Navigation links adapt dynamically to show context-relevant items (e.g. Dashboard/Profile/Logout when logged in, Login when logged out).
-- **Premium Aesthetics** — Vibrant dark mode with glassmorphism cards, blur backdrop filter, animated background orbs, and transition animations.
+[![React](https://img.shields.io/badge/React-19-61DAFB?logo=react&logoColor=white)](https://react.dev/)
+[![Vite](https://img.shields.io/badge/Vite-8-646CFF?logo=vite&logoColor=white)](https://vitejs.dev/)
+[![React Router](https://img.shields.io/badge/React%20Router-v7-CA4245?logo=reactrouter&logoColor=white)](https://reactrouter.com/)
+[![Axios](https://img.shields.io/badge/Axios-1.x-5A29E4?logo=axios&logoColor=white)](https://axios-http.com/)
+[![License](https://img.shields.io/badge/License-MIT-green.svg)](LICENSE)
 
 ---
 
-## Folder Structure
+## 📌 Project Overview
+
+This project implements a secure frontend client that manages session states using **React Context API** and **React Router v7**. It communicates with the [ReqRes](https://reqres.in/) mock authentication backend, stores JSON Web Tokens (JWT) in `localStorage`, handles client-side form validation, and provides protected route wrappers that redirect unauthorized users back to the login screen.
+
+**GitHub Repository:** [https://github.com/jash1509/-Login-Logout-System-ReactJS-](https://github.com/jash1509/-Login-Logout-System-ReactJS-)
+
+---
+
+## ✨ Features
+
+| Feature | Description |
+| :--- | :--- |
+| 🔐 **User Authentication** | Secure login and logout with session persistence via `localStorage` |
+| 🛡️ **Protected Routes** | `/dashboard` and `/profile` redirect unauthenticated users to `/login` |
+| 🗂️ **Routing Separation** | App routing isolated in `src/routes/AppRoutes.jsx` for a clean root entrypoint |
+| ⚡ **Context API** | Global auth state (`user`, `token`, `isAuthenticated`, `loading`) via `AuthContext` |
+| 🌐 **Environment Config** | Backend URL injected via `VITE_AUTH_API` in `.env` — no hardcoding |
+| ✅ **Form Validation** | Valid email format + minimum 6-character password enforced client-side |
+| 👁️ **Show / Hide Password** | Dynamic password visibility toggle on login form |
+| 📊 **Enhanced Dashboard** | Displays user email, real-time login timestamp, and a dedicated logout action |
+| 👤 **Profile View** | Shows logged-in user details (name, email, role) with graceful fallbacks |
+| 🔗 **Dynamic Navbar** | Links adapt based on auth state (Login vs Dashboard / Profile / Logout) |
+| 🎨 **Premium Aesthetics** | Dark mode, glassmorphism cards, animated background orbs, and smooth transitions |
+| 📱 **Fully Responsive** | Optimized layouts for all screen sizes |
+
+---
+
+## 📁 Folder Structure
 
 ```
-login-system/
+Login  Logout System (ReactJS)/
 │
 ├── public/
+│   ├── favicon.svg
+│   └── icons.svg
 │
 ├── src/
-│   ├── assets/
-│   │
 │   ├── components/
-│   │   ├── Button.jsx
-│   │   ├── Button.css
-│   │   ├── ErrorMessage.jsx
-│   │   ├── ErrorMessage.css
-│   │   ├── InputField.jsx
-│   │   ├── InputField.css
-│   │   ├── Loader.jsx
-│   │   ├── Loader.css
-│   │   ├── Navbar.jsx
-│   │   ├── Navbar.css
-│   │   ├── ProtectedRoute.jsx
-│   │   └── ProtectedRoute.css
+│   │   ├── Button.jsx / Button.css
+│   │   ├── ErrorMessage.jsx / ErrorMessage.css
+│   │   ├── InputField.jsx / InputField.css
+│   │   ├── Loader.jsx / Loader.css
+│   │   ├── Navbar.jsx / Navbar.css
+│   │   └── ProtectedRoute.jsx / ProtectedRoute.css
 │   │
 │   ├── context/
 │   │   └── AuthContext.jsx
 │   │
 │   ├── pages/
-│   │   ├── Dashboard.jsx
-│   │   ├── Dashboard.css
-│   │   ├── Login.jsx
-│   │   ├── Login.css
-│   │   ├── Profile.jsx
-│   │   ├── Profile.css
-│   │   ├── NotFound.jsx
-│   │   └── NotFound.css
-│   │
-│   ├── services/
-│   │   └── authService.js
+│   │   ├── Dashboard.jsx / Dashboard.css
+│   │   ├── Login.jsx / Login.css
+│   │   ├── Profile.jsx / Profile.css
+│   │   └── NotFound.jsx / NotFound.css
 │   │
 │   ├── routes/
 │   │   └── AppRoutes.jsx
+│   │
+│   ├── services/
+│   │   └── authService.js
 │   │
 │   ├── App.jsx
 │   ├── main.jsx
 │   └── index.css
 │
 ├── .env
+├── .gitignore
+├── index.html
 ├── package.json
+├── vite.config.js
 └── README.md
 ```
 
 ---
 
-## Installation
+## 🚀 Installation
 
 ### Prerequisites
 
 - **Node.js** ≥ 18
 - **npm** ≥ 9
 
-### Instructions
+### Steps
 
-1. Clone or download the repository to your local directory.
-2. Navigate to the project root:
+1. **Clone the repository:**
    ```bash
-   cd 13
+   git clone https://github.com/jash1509/-Login-Logout-System-ReactJS-.git
    ```
-3. Install dependencies:
+
+2. **Navigate into the project folder:**
+   ```bash
+   cd "Login  Logout System (ReactJS)"
+   ```
+
+3. **Install dependencies:**
    ```bash
    npm install
    ```
-4. Start the local Vite development server:
+
+4. **Start the development server:**
    ```bash
    npm run dev
    ```
-   Open **http://localhost:5173** in your browser.
+   Open **[http://localhost:5173](http://localhost:5173)** in your browser.
 
-5. To test a production build:
+5. *(Optional)* **Build for production:**
    ```bash
    npm run build
    ```
 
 ---
 
-## Environment Variables
+## 🔧 Environment Variables
 
-The project contains a `.env` file in the root directory:
+Create a `.env` file in the project root (already included):
 
 ```env
 VITE_AUTH_API=https://reqres.in/api
 ```
 
-- `VITE_AUTH_API` dictates the backend endpoint URL. The app pulls this value using `import.meta.env.VITE_AUTH_API` to avoid hardcoding.
+| Variable | Purpose |
+| :--- | :--- |
+| `VITE_AUTH_API` | Base URL of the authentication backend endpoint |
+
+The value is accessed via `import.meta.env.VITE_AUTH_API` inside the app — no hardcoded URLs.
 
 ---
 
-## Technologies Used
+## 🛠️ Technologies Used
 
-- **ReactJS (Vite)** — Frontend library and build toolchain.
-- **React Router DOM v7** — Client-side declarative routing.
-- **Context API** — Centralized authentication state management.
-- **Axios** — Promise-based HTTP client for API request integration.
-- **Vanilla CSS3** — Core custom designs, custom styling tokens, variables, keyframe animations, and glassmorphism styling.
+| Technology | Version | Role |
+| :--- | :--- | :--- |
+| **React** | 19 | Frontend UI library |
+| **Vite** | 8 | Build tool & dev server with HMR |
+| **React Router DOM** | v7 | Client-side declarative routing |
+| **Axios** | 1.x | Promise-based HTTP client |
+| **Context API** | (built-in) | Centralized authentication state |
+| **Vanilla CSS3** | — | Custom styling, animations, glassmorphism |
 
 ---
 
-## Login Credentials
+## 🔑 Login Credentials
 
-### ReqRes Backend API Account
-- **Email:** `eve.holt@reqres.in`
-- **Password:** `cityslicka`
-*(Requires active internet connection. Returns valid token: `QpwL5tke4Pnpja7X4`)*
+### ReqRes API (Live)
+| Field | Value |
+| :--- | :--- |
+| **Email** | `eve.holt@reqres.in` |
+| **Password** | `cityslicka` |
+| **Token returned** | `QpwL5tke4Pnpja7X4` |
+
+> Requires an active internet connection.
 
 ### Local Mock Accounts
-- **Email:** `admin@example.com`
-- **Password:** *any password (minimum 6 characters)*
-- **Email:** `jashbarot@gmail.com`
-- **Password:** *any password (minimum 6 characters)*
+| Email | Password |
+| :--- | :--- |
+| `admin@example.com` | any password ≥ 6 characters |
+| `jashbarot@gmail.com` | any password ≥ 6 characters |
 
 ---
 
-## Available Scripts
+## 📜 Available Scripts
 
 | Command | Description |
 | :--- | :--- |
-| `npm run dev` | Runs the app in development mode with HMR |
-| `npm run build` | Builds the app for production in the `dist` directory |
+| `npm run dev` | Starts the Vite dev server with Hot Module Replacement |
+| `npm run build` | Bundles the app for production into `dist/` |
 | `npm run preview` | Previews the production build locally |
-| `npm run lint` | Runs ESLint utility checks to ensure code standards |
+| `npm run lint` | Runs ESLint to enforce code quality standards |
 
 ---
 
-## Future Improvements
+## 🔭 Future Improvements
 
-1. **Axios Interceptors** — Integrate global HTTP request/response headers to attach tokens automatically.
-2. **Remember Me** — Add an optional checkbox to persist session states using long-term tokens.
-3. **Toast Notifications** — Replace default form errors with animated micro-toast alerts.
-4. **Loading Skeletons** — Display skeleton states on `/dashboard` and `/profile` cards instead of full-screen loader screen.
+1. **Axios Interceptors** — Attach JWT tokens to every outgoing request automatically.
+2. **Remember Me** — Persist session using long-lived tokens with an optional checkbox.
+3. **Toast Notifications** — Replace inline form errors with animated micro-toast alerts.
+4. **Loading Skeletons** — Show skeleton states on Dashboard/Profile instead of a full-screen loader.
+5. **Refresh Token Flow** — Auto-renew expired tokens without forcing re-login.
 
 ---
 
-## Testing Checklist
+## ✅ Testing Checklist
 
-- [x] **Login works successfully** — Authenticating with `eve.holt@reqres.in` retrieves token and navigates.
-- [x] **Invalid login shows error** — Triggers clear messages for missing inputs or short passwords.
-- [x] **Dashboard is protected** — Direct visits to `/dashboard` redirect unauthenticated traffic to `/login`.
-- [x] **Profile is protected** — Direct visits to `/profile` redirect unauthenticated traffic to `/login`.
-- [x] **Refresh keeps login** — State is successfully recovered from localStorage `token` and `user` keys on app mount.
-- [x] **Logout redirects correctly** — Logging out clears session credentials and forces redirect to `/login`.
-- [x] **Environment variables work** — Pulls endpoints from VITE_AUTH_API environment config.
-- [x] **Mobile responsive** — Optimized UI columns, stats, navigation links, and grids for all viewport widths.
-- [x] **No console errors** — Clean compilation, building, and running.
+- [x] **Login works** — `eve.holt@reqres.in` retrieves a token and navigates to dashboard
+- [x] **Invalid login shows error** — Clear messages for missing input or short passwords
+- [x] **Dashboard is protected** — Direct visits to `/dashboard` redirect to `/login`
+- [x] **Profile is protected** — Direct visits to `/profile` redirect to `/login`
+- [x] **Refresh keeps session** — State recovered from `localStorage` on app mount
+- [x] **Logout redirects** — Clears credentials and forces redirect to `/login`
+- [x] **Environment variables work** — Endpoint pulled from `VITE_AUTH_API`
+- [x] **Mobile responsive** — UI optimized across all viewport widths
+- [x] **No console errors** — Clean dev build and production bundle
+
+---
+
+## 📄 License
+
+This project is open-source and available under the [MIT License](LICENSE).
